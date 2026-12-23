@@ -1,0 +1,44 @@
+# Provisional sensor registry. Confirm exact hardware, units, and calibration
+# against the physical BOM and datasheets before ingesting production measurements.
+schema_version: "0.1"
+
+sensors:
+  temperature:
+    enabled: false
+    provisional: true
+    sensor_id: null
+    measurement_unit: "degC"
+    sampling_interval_seconds: null
+    calibration_status: "unverified"
+
+  relative_humidity:
+    enabled: false
+    provisional: true
+    sensor_id: null
+    measurement_unit: "%RH"
+    sampling_interval_seconds: null
+    calibration_status: "unverified"
+
+  co2:
+    enabled: false
+    provisional: true
+    sensor_id: null
+    measurement_unit: null
+    sampling_interval_seconds: null
+    calibration_status: "unverified"
+
+  voc:
+    enabled: false
+    provisional: true
+    sensor_id: null
+    measurement_unit: null
+    sampling_interval_seconds: null
+    calibration_status: "unverified"
+
+  ethylene:
+    enabled: false
+    provisional: true
+    sensor_id: null
+    measurement_unit: null
+    sampling_interval_seconds: null
+    calibration_status: "unverified"
