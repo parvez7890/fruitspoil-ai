@@ -1,0 +1,36 @@
+# Initial data-pipeline defaults. Refine these through Phase 2.1–2.6 evidence.
+schema_version: "0.1"
+
+timestamps:
+  column: "timestamp"
+  storage_timezone: "UTC"
+  require_timezone_aware_input: true
+  preserve_original_timestamp: true
+
+identifiers:
+  observation_id_column: "observation_id"
+  batch_id_column: "batch_id"
+  site_id_column: "site_id"
+  sensor_id_column: "sensor_id"
+
+partitions:
+  datasets:
+    - "public_sandbox"
+    - "controlled_lab"
+    - "commercial_pilot"
+  validation_strategy: "grouped_by_batch_site_and_time"
+  random_row_split_allowed: false
+  fit_preprocessing_within_training_folds: true
+
+missing_values:
+  preserve_missingness_indicators: true
+  automatic_forward_fill: false
+  automatic_interpolation: false
+  record_missing_reason_when_known: true
+
+validation:
+  reject_duplicate_observation_ids: true
+  require_units_for_measurements: true
+  require_sensor_identity: true
+  require_provenance_for_external_data: true
+  unknown_values_policy: "flag_for_review"
