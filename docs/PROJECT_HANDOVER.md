@@ -89,7 +89,7 @@ Source: University of Bath (`10.15125/BATH-01459`, paper `10.1109/JSEN.2025.3528
 ```
 
 Baseline at this commit:
-- **pytest:** `101 passed` (synthetic fixtures only; does not require local `data/` payloads).
+- **pytest:** `107 passed` (synthetic fixtures only; does not require local `data/` payloads).
 - **ruff check:** `All checks passed!`
 - **ruff format --check:** clean across all Python files.
 
@@ -114,3 +114,10 @@ Separate Bath Banana CSV preparation from generic `Observation` preparation:
 - Keep temporary backward-compatible re-exports for `prepare_pair` and `prepare_all` in `training_data.py`.
 - Add synthetic unit tests for Bath preparation (`tests/test_bath_preparation.py`).
 - Follow-on Batch 6: refresh `README.md`, add `docs/research/` and `docs/data_dictionary/` records, and advance toward Stage 2.4 controlled-lab collection protocols.
+
+
+## 10. Batch 6 Documentation & Research Readiness
+
+- Added `README.md`, `docs/pipeline_architecture.md`, `docs/data_dictionary.md`, `docs/bath_banana_dataset.md`.
+- Updated this handover for the Batch 5 baseline.
+- Current Git baseline after Batch 5: `20d326a52d39073456c005446d1bb57332e27a8e`.
