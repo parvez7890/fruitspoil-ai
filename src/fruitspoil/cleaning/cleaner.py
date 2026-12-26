@@ -30,7 +30,10 @@ def clean_csv(
     # 1. Convert columns to numeric only when every
     # non-missing value can be converted safely.
     for column in frame.columns:
-        if not pd.api.types.is_object_dtype(frame[column]):
+        if not (
+            pd.api.types.is_object_dtype(frame[column])
+            or pd.api.types.is_string_dtype(frame[column])
+        ):
             continue
 
         original = frame[column]

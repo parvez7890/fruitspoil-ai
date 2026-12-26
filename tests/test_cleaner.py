@@ -127,3 +127,20 @@ def test_save_cleaning_report_writes_json(tmp_path):
     save_cleaning_report(report, out)
 
     assert json.loads(out.read_text(encoding="utf-8")) == report
+
+
+def test_clean_csv_converts_string_dtype_numeric_column(tmp_path, monkeypatch):
+    src = tmp_path / "raw.csv"
+    dst = tmp_path / "clean.csv"
+    src.write_text("id,num_str\n1,10\n2,20.5\n", encoding="utf-8")
+
+    real_read_csv = pd.read_csv
+    monkeypatch.setattr(
+        "fruitspoil.cleaning.cleaner.pd.read_csv",
+        lambda path, **kwargs: real_read_csv(path, dtype={"num_str": "string"}, **kwargs),
+    )
+
+    log = clean_csv(src, dst)
+
+    assert log["transformations"] == [{"operation": "numeric_type_conversion", "column": "num_str"}]
+    assert list(real_read_csv(dst)["num_str"]) == [10.0, 20.5]

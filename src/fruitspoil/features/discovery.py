@@ -52,9 +52,14 @@ def inspect_dataset(dataset_folder):
 
     feature_data = data.drop(columns=[ID_COLUMN]) if identifier_present else data.copy()
 
+    try:
+        source_file = str(x_path.relative_to(PROJECT_ROOT))
+    except ValueError:
+        source_file = str(x_path)
+
     report = {
         "dataset": dataset_name,
-        "source_file": str(x_path.relative_to(PROJECT_ROOT)),
+        "source_file": source_file,
         "rows": int(len(data)),
         "total_columns": int(len(data.columns)),
         "identifier_present": identifier_present,
