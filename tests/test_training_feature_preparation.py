@@ -57,9 +57,7 @@ def basic_splits() -> dict[str, list[Observation]]:
             ),
             make_observation("train-2", 1, {"temperature": temperature(21)}),
         ],
-        "validation": [
-            make_observation("validation-1", 2, {"temperature": temperature(22)})
-        ],
+        "validation": [make_observation("validation-1", 2, {"temperature": temperature(22)})],
         "test": [make_observation("test-1", 3, {"temperature": temperature(23)})],
     }
 
@@ -74,12 +72,7 @@ def test_splits_share_training_schema_and_keep_missing_values_missing():
         for split in result.splits.values()
         for record in split.records
     )
-    assert (
-        result.splits["validation"].records[0].features[
-            "measurement.humidity.%RH.value"
-        ]
-        is None
-    )
+    assert result.splits["validation"].records[0].features["measurement.humidity.%RH.value"] is None
     assert result.splits["train"].records[0].labels == {"ripeness": "green"}
     assert "ripeness" not in result.splits["train"].records[0].features
 
@@ -87,9 +80,7 @@ def test_splits_share_training_schema_and_keep_missing_values_missing():
 def test_manifest_contains_definition_unit_provenance_family_and_status():
     result = prepare_observation_splits(basic_splits())
     entry = next(
-        item
-        for item in result.manifest
-        if item.name == "measurement.temperature.degC.value"
+        item for item in result.manifest if item.name == "measurement.temperature.degC.value"
     )
 
     assert entry.unit == "degC"
@@ -114,18 +105,13 @@ def test_temporal_windows_are_isolated_between_splits():
             make_observation("train-1", 0, {"temperature": temperature(20)}),
             make_observation("train-2", 1, {"temperature": temperature(21)}),
         ],
-        "validation": [
-            make_observation("validation-1", 2, {"temperature": temperature(22)})
-        ],
+        "validation": [make_observation("validation-1", 2, {"temperature": temperature(22)})],
         "test": [make_observation("test-1", 3, {"temperature": temperature(23)})],
     }
 
     result = prepare_observation_splits(splits)
 
-    assert (
-        result.splits["test"].records[0].features["window.temperature.degC.count"]
-        is None
-    )
+    assert result.splits["test"].records[0].features["window.temperature.degC.count"] is None
 
 
 def test_future_observations_do_not_enter_historical_windows():
@@ -139,9 +125,7 @@ def test_future_observations_do_not_enter_historical_windows():
 
     result = prepare_observation_splits(splits)
     historical = next(
-        record
-        for record in result.splits["train"].records
-        if record.observation_id == "train-2"
+        record for record in result.splits["train"].records if record.observation_id == "train-2"
     )
 
     assert historical.features["window.temperature.degC.count"] == 3

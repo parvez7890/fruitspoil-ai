@@ -1,5 +1,36 @@
-# Initial data-pipeline defaults. Refine these through Phase 2.1–2.6 evidence.
-schema_version: "0.1"
+# FruitSpoil data pipeline configuration
+# Scientific defaults are refined through Phase 2.1–2.6 evidence.
+
+schema_version: "0.2"
+
+project:
+  name: "FruitSpoil"
+  target_commodity: "banana"
+  target_market: "India"
+  primary_application: "storage_deterioration_early_warning"
+  configuration_status: "research_stage"
+
+biological_context:
+  cultivar:
+    required_for_commercial_validation: true
+    allowed_unknown: true
+  maturity_stage:
+    required_for_commercial_validation: true
+    allowed_unknown: true
+  harvest_date:
+    required_when_available: true
+  harvest_location:
+    required_when_available: true
+  handling_history:
+    record_when_available: true
+
+storage_context:
+  storage_type: null
+  storage_location: null
+  storage_conditions:
+    temperature: null
+    relative_humidity: null
+  context_status: "unverified"
 
 timestamps:
   column: "timestamp"
@@ -34,3 +65,11 @@ validation:
   require_sensor_identity: true
   require_provenance_for_external_data: true
   unknown_values_policy: "flag_for_review"
+
+external_data:
+  preserve_original_files: true
+  preserve_source_dataset_identity: true
+  preserve_original_train_test_split: true
+  allow_unverified_units: true
+  allow_unverified_labels: true
+  production_validation_eligible_by_default: false

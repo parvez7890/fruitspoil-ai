@@ -1,4 +1,3 @@
-
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -75,9 +74,7 @@ def prepare_observation_splits(
     each observation timestamp. Labels remain outside the feature values.
     """
     if set(splits) != set(OBSERVATION_SPLITS):
-        raise ValueError(
-            "splits must contain exactly: " + ", ".join(OBSERVATION_SPLITS)
-        )
+        raise ValueError("splits must contain exactly: " + ", ".join(OBSERVATION_SPLITS))
     if any(not splits[name] for name in OBSERVATION_SPLITS):
         raise ValueError("train, validation, and test splits must be non-empty")
 
@@ -89,8 +86,7 @@ def prepare_observation_splits(
         overlap = seen_ids.intersection(ids)
         if overlap:
             raise ValueError(
-                "Observation IDs occur in multiple splits: "
-                + ", ".join(sorted(overlap))
+                "Observation IDs occur in multiple splits: " + ", ".join(sorted(overlap))
             )
         seen_ids.update(ids)
 
@@ -147,10 +143,7 @@ def prepare_observation_splits(
                 PreparedFeatureObservation(
                     observation_id=observation.observation_id,
                     timestamp=observation.timestamp,
-                    features={
-                        entry.name: extracted.values.get(entry.name)
-                        for entry in manifest
-                    },
+                    features={entry.name: extracted.values.get(entry.name) for entry in manifest},
                     labels=dict(observation.labels),
                 )
             )
@@ -206,9 +199,7 @@ def prepare_pair(dataset_name: str, split: str) -> dict:
         y = y.drop(columns=[ID_COLUMN])
 
     if y.shape[1] != 1:
-        raise ValueError(
-            f"{dataset_name}/{split}: Expected one label column, found {y.shape[1]}"
-        )
+        raise ValueError(f"{dataset_name}/{split}: Expected one label column, found {y.shape[1]}")
 
     y = y.iloc[:, 0]
 
@@ -221,9 +212,7 @@ def prepare_pair(dataset_name: str, split: str) -> dict:
     x = x.replace([np.inf, -np.inf], np.nan)
 
     if x.isna().any().any():
-        raise ValueError(
-            f"{dataset_name}/{split}: Missing or infinite feature values"
-        )
+        raise ValueError(f"{dataset_name}/{split}: Missing or infinite feature values")
 
     if x.shape[1] == 0:
         raise ValueError(f"{dataset_name}/{split}: No usable features")
@@ -266,9 +255,7 @@ def prepare_all() -> dict:
         "source": "Bath Banana Sensor Dataset",
         "purpose": "Experimental ripeness classification",
         "results": reports,
-        "successful_splits": sum(
-            result["status"] == "PASS" for result in reports
-        ),
+        "successful_splits": sum(result["status"] == "PASS" for result in reports),
         "total_splits": len(reports),
         "automatic_imputation": False,
         "original_train_test_splits_preserved": True,

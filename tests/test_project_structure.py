@@ -25,6 +25,7 @@ def test_required_directories_exist() -> None:
         "src/fruitspoil/cleaning",
         "src/fruitspoil/synchronization",
         "src/fruitspoil/features",
+        "src/fruitspoil/preparation",
         "src/fruitspoil/reporting",
         "tests",
         "notebooks",
@@ -51,6 +52,7 @@ def test_expected_package_modules_exist() -> None:
         "cleaning",
         "synchronization",
         "features",
+        "preparation",
         "reporting",
     ]
     package_dir = ROOT / "src" / "fruitspoil"

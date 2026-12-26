@@ -1,0 +1,99 @@
+
+{
+  "schema_version": "1.0",
+  "project": "FruitSpoil",
+  "datasets": {
+    "bath_banana": {
+      "dataset_name": "Bath Banana Sensor Dataset",
+      "source": {
+        "institution": "University of Bath",
+        "doi": "10.15125/BATH-01459",
+        "paper_doi": "10.1109/JSEN.2025.3528250",
+        "provenance_verified": true
+      },
+      "commodity": "banana",
+      "cultivar": "unknown",
+      "application": "ripeness_stage_classification",
+      "intended_use": [
+        "research",
+        "feature_exploration",
+        "baseline_classification"
+      ],
+      "production_validation_eligible": false,
+      "dataset_groups": {
+        "ds_34": {
+          "feature_count": 27,
+          "observation_count": {
+            "train": 18819,
+            "test": 8066
+          },
+          "feature_types": [
+            "gas_sensor",
+            "environmental",
+            "other"
+          ]
+        },
+        "Spect": {
+          "feature_count": 18,
+          "observation_count": {
+            "train": 15886,
+            "test": 6809
+          },
+          "feature_types": [
+            "spectral"
+          ]
+        },
+        "TPHiS": {
+          "feature_count": 21,
+          "observation_count": {
+            "train": 22865,
+            "test": 9800
+          },
+          "feature_types": [
+            "spectral"
+          ]
+        },
+        "VOC": {
+          "feature_count": 3,
+          "observation_count": {
+            "train": 18819,
+            "test": 8066
+          },
+          "feature_types": [
+            "volatile_organic_compound"
+          ]
+        }
+      },
+      "labels": {
+        "column_count": 1,
+        "observed_values": [1, 2, 3, 4, 5],
+        "meaning": "unverified",
+        "target_type": "ripeness_related_classification",
+        "class_distribution": "approximately_balanced"
+      },
+      "measurement_metadata": {
+        "feature_units": "unverified",
+        "sensor_models": "partially_documented",
+        "sampling_frequency": "unknown",
+        "timestamps_available": false
+      },
+      "identifiers": {
+        "observation_ids_available": true,
+        "batch_ids_available": false,
+        "site_ids_available": false
+      },
+      "limitations": [
+        "Not a verified spoilage-onset dataset",
+        "No timestamp-based deterioration sequence",
+        "No explicit batch or site identifiers",
+        "Feature units require verification",
+        "Label meanings require source documentation",
+        "Cannot establish independent-batch generalization"
+      ],
+      "compatibility": {
+        "status": "REVIEW",
+        "automatic_merging_allowed": false
+      }
+    }
+  }
+}

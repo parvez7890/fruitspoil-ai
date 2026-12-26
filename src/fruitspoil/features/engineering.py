@@ -120,9 +120,7 @@ def engineer_observations(
     records = tuple(observations)
     measurement_units: dict[str, set[str]] = defaultdict(set)
     measurement_provenance: dict[tuple[str, str], set[str]] = defaultdict(set)
-    series: dict[
-        tuple[str | None, ...], list[tuple[datetime, int, float]]
-    ] = defaultdict(list)
+    series: dict[tuple[str | None, ...], list[tuple[datetime, int, float]]] = defaultdict(list)
 
     for index, observation in enumerate(records):
         for name, measurement in observation.measurements.items():
@@ -140,9 +138,7 @@ def engineer_observations(
                 identity = _series_identity(
                     observation, name, measurement.unit, measurement.sensor_type
                 )
-                series[identity].append(
-                    (observation.timestamp, index, measurement.value)
-                )
+                series[identity].append((observation.timestamp, index, measurement.value))
 
     feature_metadata: dict[str, FeatureMetadata] = {}
     feature_names: set[str] = set()
@@ -182,9 +178,7 @@ def engineer_observations(
                 provenance=tuple(sorted(measurement_provenance[(name, unit)])),
                 family=family,
                 status=status,
-                description=(
-                    "Observed sensor value; populated only when quality_status is valid."
-                ),
+                description=("Observed sensor value; populated only when quality_status is valid."),
             )
             for suffix, unit_name, description in (
                 ("count", "count", "Valid readings in the trailing time window."),
@@ -208,9 +202,7 @@ def engineer_observations(
                     description=description,
                 )
 
-    quality_names = {
-        f"quality.{quality}_measurement_count" for quality in QUALITY_STATUSES
-    }
+    quality_names = {f"quality.{quality}_measurement_count" for quality in QUALITY_STATUSES}
     feature_names.update(quality_names)
     for quality in QUALITY_STATUSES:
         feature_metadata[f"quality.{quality}_measurement_count"] = FeatureMetadata(
@@ -239,12 +231,8 @@ def engineer_observations(
 
         for name, measurement in observation.measurements.items():
             values[f"quality.{measurement.quality_status}_measurement_count"] += 1
-            if measurement.quality_status == "valid" and _has_usable_unit(
-                measurement.unit
-            ):
-                values[f"{_measurement_stem(name, measurement.unit)}.value"] = (
-                    measurement.value
-                )
+            if measurement.quality_status == "valid" and _has_usable_unit(measurement.unit):
+                values[f"{_measurement_stem(name, measurement.unit)}.value"] = measurement.value
         row_values.append(values)
 
     temporal_values: dict[int, dict[str, float | int]] = defaultdict(dict)
@@ -265,8 +253,7 @@ def engineer_observations(
                 continue
             values = [value for _, value in selected]
             elapsed_hours = [
-                (point_time - lower_bound).total_seconds() / 3600
-                for point_time, _ in selected
+                (point_time - lower_bound).total_seconds() / 3600 for point_time, _ in selected
             ]
             mean_time = sum(elapsed_hours) / len(elapsed_hours)
             mean_value = sum(values) / len(values)
@@ -277,7 +264,8 @@ def engineer_observations(
                     for time_value, reading in zip(elapsed_hours, values, strict=True)
                 )
                 / denominator
-                if denominator > 0 else None
+                if denominator > 0
+                else None
             )
             computed = {
                 f"{stem}.count": len(values),

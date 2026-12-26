@@ -1,6 +1,5 @@
-
 import math
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from pydantic import (
@@ -84,13 +83,9 @@ class Observation(BaseModel):
 
     source: DataSource
 
-    measurements: dict[str, Measurement] = Field(
-        default_factory=dict
-    )
+    measurements: dict[str, Measurement] = Field(default_factory=dict)
 
-    labels: dict[str, Any] = Field(
-        default_factory=dict
-    )
+    labels: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator(
         "observation_id",
@@ -108,9 +103,9 @@ class Observation(BaseModel):
 
     @field_validator("timestamp")
     @classmethod
-    def validate_timestamp_timezone(cls, value):
-        if value is not None and value.utcoffset() is None:
-            raise ValueError(
-                "Timestamp must include timezone information"
-            )
-        return value
+    def validate_timestamp_timezone(cls, value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+        if value.utcoffset() is None:
+            raise ValueError("Timestamp must include timezone information")
+        return value.astimezone(UTC)

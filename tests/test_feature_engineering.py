@@ -64,12 +64,8 @@ def test_engineering_extracts_measurements_quality_and_provenance():
     assert values["measurement.suspect_temperature.degC.value"] is None
     assert values["quality.suspect_measurement_count"] == 1
     assert result.metadata["measurement.temperature.degC.value"].unit == "degC"
-    assert (
-        result.metadata["measurement.voc.ppm.value"].status == "experimental"
-    )
-    assert "temperature" in result.metadata[
-        "measurement.temperature.degC.value"
-    ].provenance[0]
+    assert result.metadata["measurement.voc.ppm.value"].status == "experimental"
+    assert "temperature" in result.metadata["measurement.temperature.degC.value"].provenance[0]
 
 
 def test_temporal_features_sort_by_timestamp_and_use_trailing_history():

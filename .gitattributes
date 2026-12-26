@@ -1,0 +1,21 @@
+# Consistent LF line endings for source, configuration, and documentation files.
+# Overrides core.autocrlf=true on Windows so working trees and the Git index match.
+* text=auto
+
+*.py text eol=lf
+*.pyi text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Windows scripts retain CRLF if added later.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
