@@ -130,3 +130,24 @@ def test_validate_bath_dataset_uses_lowercase_pairs_and_flags_incomplete(tmp_pat
     assert summary["pairs_checked"] == 4
     assert summary["passed"] == 2
     assert summary["failed"] == 2
+
+
+def test_missing_values_excludes_index_column(tmp_path):
+    x_path = tmp_path / "sample_x_train.csv"
+    y_path = tmp_path / "sample_y_train.csv"
+    pd.DataFrame(
+        {
+            "Unnamed: 0": [1, None, 3],
+            "temp": [20.0, 21.5, 22.0],
+        }
+    ).to_csv(x_path, index=False)
+    pd.DataFrame(
+        {
+            "Unnamed: 0": [1, 2, 3],
+            "label": [1, 2, 1],
+        }
+    ).to_csv(y_path, index=False)
+
+    result = validate_xy_pair(x_path, y_path)
+
+    assert result["checks"]["missing_values"]["missing_cells"] == 0

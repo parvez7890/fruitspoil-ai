@@ -76,8 +76,10 @@ def validate_xy_pair(
     if not nonempty:
         result["issues"].append("Feature or label file is empty.")
 
-    # Check 4: Missing values
-    missing = int(x.isna().sum().sum() + y.isna().sum().sum())
+    # Check 4: Missing values (index column is not a feature)
+    feature_x = x.drop(columns=[ID_COLUMN]) if ID_COLUMN in x.columns else x
+    feature_y = y.drop(columns=[ID_COLUMN]) if ID_COLUMN in y.columns else y
+    missing = int(feature_x.isna().sum().sum() + feature_y.isna().sum().sum())
 
     result["checks"]["missing_values"] = {
         "passed": missing == 0,

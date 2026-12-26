@@ -98,3 +98,17 @@ def test_save_report_writes_strict_json(tmp_path):
     discovery.save_report(payload, out)
 
     assert json.loads(out.read_text(encoding="utf-8")) == payload
+
+
+def test_inspect_dataset_supports_path_outside_project_root(tmp_path):
+    folder = tmp_path / "external" / "sample"
+    folder.mkdir(parents=True)
+    pd.DataFrame({"Unnamed: 0": [1, 2], "temp": [1.0, 2.0]}).to_csv(
+        folder / "sample_x_train.csv", index=False
+    )
+
+    report = discovery.inspect_dataset(folder)
+
+    assert report is not None
+    assert report["dataset"] == "sample"
+    assert "sample_x_train.csv" in report["source_file"]
